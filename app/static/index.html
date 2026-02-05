@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG System Recommender - Intelligent Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 RAG System Recommender</h1>
+            <p>Get personalized recommendations through conversation or form</p>
+            <div class="mode-switcher">
+                <button id="chatModeBtn" class="mode-btn active">💬 Chat Mode</button>
+                <button id="formModeBtn" class="mode-btn">📋 Form Mode</button>
+            </div>
+        </div>
+
+        <!-- Chat Interface (Default) -->
+        <div id="chatInterface" class="chat-interface">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <strong>RAG Assistant:</strong> Hi! 👋 I'm here to help you find the perfect RAG system for your needs.
+                            <br><br>
+                            I'll ask you a few questions, but don't worry - you can answer naturally and I'll understand! 
+                            If I'm not sure, I'll show you examples.
+                            <br><br>
+                            <strong>Let's start: What's your primary use case?</strong>
+                            <br><br>
+                            <em>Examples: "Question answering", "Chatbot", "Data analysis", "Search system", or you can mention multiple like "Q&A and conversational"</em>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Type your answer or requirement here..." />
+                    <button id="sendBtn" class="send-btn">Send</button>
+                </div>
+            </div>
+            <div class="chat-sidebar">
+                <h3>💡 Quick Tips</h3>
+                <ul>
+                    <li>Answer naturally - I understand various formats</li>
+                    <li>You can mention multiple options (e.g., "fast or real-time")</li>
+                    <li>I'll make smart decisions if you're not specific</li>
+                    <li>Examples are shown if I need clarification</li>
+                </ul>
+                <div class="quick-actions">
+                    <h4 style="margin: 15px 0 10px 0; color: #667eea;">Quick Start:</h4>
+                    <button class="quick-btn" onclick="quickStart('question answering')">Q&A System</button>
+                    <button class="quick-btn" onclick="quickStart('conversational chatbot')">Chatbot</button>
+                    <button class="quick-btn" onclick="quickStart('data analysis')">Analysis</button>
+                    <button class="quick-btn" onclick="quickStart('search system')">Search</button>
+                </div>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">Example Answers:</h4>
+                    <div style="font-size: 0.9em; color: #666;">
+                        <strong>Latency:</strong> "Fast", "1-3 seconds", "Real-time", "Can wait"<br><br>
+                        <strong>Data:</strong> "Text files", "Images and videos", "Databases"<br><br>
+                        <strong>Use Case:</strong> "Chatbot", "Q&A", "Analysis", "Search"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Interface (Hidden by default) -->
+        <div id="formInterface" class="form-interface" style="display: none;">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>📋 Detailed Requirements Form</h2>
+                    <p>Select multiple options where applicable to get more accurate recommendations</p>
+                </div>
+                <form id="requirementsForm">
+                    <div class="form-section">
+                        <h3>Basic Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="data_type">Data Type <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="data_type" name="data_type" multiple size="3">
+                                <option value="text">Text</option>
+                                <option value="structured">Structured</option>
+                                <option value="multi_modal">Multi-Modal (Images/Audio/Video)</option>
+                                <option value="graph">Graph/Knowledge Graph</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                            <small>Hold Ctrl/Cmd to select multiple</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="data_volume">Data Volume</label>
+                            <select id="data_volume" name="data_volume" required>
+                                <option value="small">Small (&lt; 1GB)</option>
+                                <option value="medium" selected>Medium (1-100GB)</option>
+                                <option value="large">Large (100GB-1TB)</option>
+                                <option value="enterprise">Enterprise (&gt; 1TB)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="use_case">Use Case(s) <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="use_case" name="use_case" multiple size="4" required>
+                                <option value="question_answering" selected>Question Answering</option>
+                                <option value="summarization">Summarization</option>
+                                <option value="analysis">Analysis</option>
+                                <option value="agentic_tasks">Agentic Tasks</option>
+                                <option value="search">Search</option>
+                                <option value="conversational">Conversational AI</option>
+                                <option value="document_understanding">Document Understanding</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <small>Hold Ctrl/Cmd to select multiple</small>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Performance Requirements</h3>
+                        
+                        <div class="form-group">
+                            <label for="latency_requirement">Latency Requirement(s) <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="latency_requirement" name="latency_requirement" multiple size="3">
+                                <option value="real_time">Real-time (&lt; 1s)</option>
+                                <option value="near_real_time" selected>Near Real-time (1-5s)</option>
+                                <option value="batch">Batch (&gt; 5s)</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accuracy_priority">Accuracy Priority <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="accuracy_priority" name="accuracy_priority" multiple size="2">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="complexity_tolerance">Complexity Tolerance <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="complexity_tolerance" name="complexity_tolerance" multiple size="2">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Additional Context</h3>
+                        
+                        <div class="form-group">
+                            <label for="industry">Industry/Domain <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="industry" name="industry" multiple size="4">
+                                <option value="general">General</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="legal">Legal</option>
+                                <option value="finance">Finance</option>
+                                <option value="education">Education</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="research">Research</option>
+                                <option value="customer_support">Customer Support</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="data_sources">Data Sources <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="data_sources" name="data_sources" multiple size="4">
+                                <option value="documents">Documents</option>
+                                <option value="databases">Databases</option>
+                                <option value="apis">APIs</option>
+                                <option value="streaming">Streaming Data</option>
+                                <option value="knowledge_graphs">Knowledge Graphs</option>
+                                <option value="multimodal">Multi-Modal Content</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="special_features">Special Features Needed <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="special_features" name="special_features" multiple size="5">
+                                <option value="privacy_preserving">Privacy Preserving</option>
+                                <option value="real_time_updates">Real-Time Updates</option>
+                                <option value="long_term_memory">Long-Term Memory</option>
+                                <option value="multi_step_reasoning">Multi-Step Reasoning</option>
+                                <option value="error_correction">Error Correction</option>
+                                <option value="tool_integration">Tool Integration</option>
+                                <option value="custom_components">Custom Components</option>
+                                <option value="multi_modal">Multi-Modal Support</option>
+                                <option value="graph_relationships">Graph Relationships</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="team_expertise">Team Expertise</label>
+                            <select id="team_expertise" name="team_expertise">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate" selected>Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget">Budget <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="budget" name="budget" multiple size="3">
+                                <option value="open_source" selected>Open Source</option>
+                                <option value="cloud_apis">Cloud APIs</option>
+                                <option value="self_hosted">Self-Hosted</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scalability_requirement">Scalability Requirement <span class="multi-select-hint">(Select multiple)</span></label>
+                            <select id="scalability_requirement" name="scalability_requirement" multiple size="2">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="special_requirements">Special Requirements (Free Text)</label>
+                            <textarea id="special_requirements" name="special_requirements" rows="3" placeholder="Any additional requirements or constraints..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn" id="submitBtn">🚀 Get Recommendations</button>
+                </form>
+            </div>
+
+            <div class="results-panel" id="resultsPanel">
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing your requirements...</p>
+                </div>
+                <div id="error" class="error" style="display: none;"></div>
+                <div id="results" class="results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
